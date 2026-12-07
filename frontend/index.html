@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101923">
+  <title>SAFEFLOW.AI | Crowd Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* =========================================
+       SAFEFLOW.AI - VIDEO PROCESSING WORKSPACE
+    ========================================= */
+
+    /* IMPORTANT: Fix hidden element visibility */
+    [hidden] {
+      display: none !important;
+    }
+
+    .monitoring-grid {
+      align-items: start;
+    }
+
+    .video-panel {
+      min-width: 0;
+    }
+
+    .upload-workspace {
+      display: grid;
+      gap: 18px;
+    }
+
+    .upload-card,
+    .processing-card {
+      padding: 20px;
+      border: 1px solid rgba(130, 160, 180, 0.16);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.018);
+    }
+
+    .upload-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .upload-heading h3 {
+      margin: 0 0 5px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .upload-heading p {
+      margin: 0;
+      color: #91a2b1;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Upload dropzone */
+
+    .upload-dropzone {
+      display: flex;
+      min-height: 165px;
+      padding: 24px 18px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border: 1px dashed #398b98;
+      border-radius: 12px;
+      background: rgba(39, 182, 195, 0.035);
+      text-align: center;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .upload-dropzone:hover {
+      border-color: #55c5d1;
+      background: rgba(39, 182, 195, 0.09);
+      transform: translateY(-2px);
+    }
+
+    .upload-dropzone input {
+      display: none;
+    }
+
+    .upload-icon {
+      display: flex;
+      width: 45px;
+      height: 45px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(39, 182, 195, 0.12);
+      color: #55c5d1;
+      font-size: 27px;
+    }
+
+    .upload-dropzone strong {
+      color: #e8f0f5;
+      font-size: 14px;
+    }
+
+    .upload-dropzone span {
+      color: #91a2b1;
+      font-size: 12px;
+    }
+
+    .upload-dropzone .upload-format {
+      margin-top: 3px;
+      color: #6f8797;
+      font-size: 11px;
+    }
+
+    /* Selected file */
+
+    .selected-file {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 13px;
+      padding: 12px 14px;
+      border: 1px solid rgba(85, 197, 209, 0.2);
+      border-radius: 9px;
+      background: rgba(39, 182, 195, 0.08);
+      color: #b9eaf0;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Upload actions */
+
+    .upload-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 17px;
+      flex-wrap: wrap;
+    }
+
+    .upload-hint {
+      color: #91a2b1;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .upload-submit-btn {
+      display: inline-flex;
+      min-height: 47px;
+      padding: 0 21px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(85, 197, 209, 0.4);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #168b9b, #27b6c3);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(39, 182, 195, 0.16);
+      transition: 0.25s ease;
+    }
+
+    .upload-submit-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #20a5b3, #38c9d2);
+      box-shadow: 0 8px 24px rgba(39, 182, 195, 0.27);
+    }
+
+    .upload-submit-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .upload-btn-icon {
+      display: inline-flex;
+      width: 25px;
+      height: 25px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.17);
+      font-size: 19px;
+    }
+
+    /* Processing progress */
+
+    .processing-card {
+      display: block;
+    }
+
+    .processing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .processing-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .processing-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #55c5d1;
+      box-shadow: 0 0 10px rgba(85, 197, 209, 0.5);
+    }
+
+    .processing-header h3 {
+      margin: 0;
+      color: #e8f0f5;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .processing-percent {
+      color: #55c5d1;
+      font-family: 'Manrope', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .processing-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(130, 150, 170, 0.17);
+    }
+
+    .processing-progress {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #168b9b, #55c5d1);
+      box-shadow: 0 0 12px rgba(85, 197, 209, 0.3);
+      transition: width 0.35s ease;
+    }
+
+    .processing-detail {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0 0;
+      color: #91a2b1;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    /* Processed video */
+
+    .video-player-wrap {
+      width: 100%;
+      min-height: 250px;
+      overflow: hidden;
+      border: 1px solid rgba(130, 160, 180, 0.12);
+      border-radius: 12px;
+      background: #080d12;
+    }
+
+    .video-player-wrap video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      min-height: 250px;
+      object-fit: contain;
+      background: #080d12;
+    }
+
+    .video-empty-state {
+      display: flex;
+      min-height: 250px;
+      padding: 25px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 11px;
+      text-align: center;
+      color: #91a2b1;
+    }
+
+    .video-empty-state .video-symbol {
+      display: flex;
+      width: 52px;
+      height: 52px;
+      justify-content: center;
+      align-items: center;
+      border-radius: 15px;
+      background: rgba(39, 182, 195, 0.1);
+      color: #55c5d1;
+      font-size: 24px;
+    }
+
+    .video-empty-state strong {
+      color: #e8f0f5;
+      font-size: 14px;
+    }
+
+    .video-empty-state p {
+      max-width: 300px;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .video-output-status {
+      margin-top: 12px;
+      color: #91a2b1;
+      font-size: 11px;
+    }
+
+    .monitoring-video-panel .panel-heading {
+      margin-bottom: 17px;
+    }
+
+    .video-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .upload-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .upload-submit-btn {
+        width: 100%;
+      }
+
+      .processing-detail {
+        flex-direction: column;
+      }
+
+      .video-player-wrap video {
+        min-height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="/dashboard" aria-label="SAFEFLOW home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span class="brand-copy">
+        <strong>SAFEFLOW<span>.AI</span></strong>
+        <small>CROWD INTELLIGENCE</small>
+      </span>
+    </a>
+
+    <div class="side-label">WORKSPACE</div>
+
+    <nav class="nav-list" aria-label="Main navigation">
+      <button class="nav-link active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+      <button class="nav-link" data-page="monitoring"><span class="nav-icon">◉</span> Live monitoring <i class="live-dot"></i></button>
+      <button class="nav-link" data-page="analytics"><span class="nav-icon">⌁</span> Analytics</button>
+      <button class="nav-link" data-page="zones"><span class="nav-icon">▧</span> Zone monitoring</button>
+      <button class="nav-link" data-page="alerts"><span class="nav-icon">♧</span> Alerts <span class="nav-count" id="navAlertCount">—</span></button>
+      <button class="nav-link" data-page="reports"><span class="nav-icon">▤</span> Reports</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="system-card">
+        <div class="system-card-top">
+          <span class="status-pulse"></span>
+          <span>System status</span>
+          <b>Online</b>
+        </div>
+        <p>Analytics services are connected.</p>
+      </div>
+
+      <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+
+      <div class="profile">
+        <div class="avatar">SF</div>
+        <div>
+          <strong>Control room</strong>
+          <small>Administrator view</small>
+        </div>
+        <span class="profile-more">···</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-area">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div>
+          <div class="eyebrow">OPERATIONS / <span id="crumb">OVERVIEW</span></div>
+          <h1 id="pageTitle">Good afternoon</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="connection"><span class="status-pulse"></span> API connected</div>
+        <button class="icon-button" id="refreshBtn" title="Refresh data" aria-label="Refresh data">↻</button>
+        <div class="date-chip" id="currentDate">Today</div>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="page active" id="page-overview">
+
+      <div class="welcome-row">
+        <div>
+          <h2>Here's what's happening.</h2>
+          <p class="muted">A clear view of crowd activity and site safety.</p>
+        </div>
+        <div class="report-source">
+          <span class="source-dot"></span>
+          <span>Latest processed video</span>
+          <strong id="videoName">sample.mp4</strong>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-head"><span>People detected</span><span class="kpi-icon blue">◎</span></div>
+          <div class="kpi-value" id="kpiDetections">—</div>
+          <div class="kpi-foot">Total detections across processed frames</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head"><span>Current crowd</span><span class="kpi-icon teal">♙</span></div>
+          <div class="kpi-value" id="kpiCurrent">—</div>
+          <div class="kpi-foot"><span class="tiny-dot teal-dot"></span> Latest processed frame</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head"><span>Peak crowd</span><span class="kpi-icon violet">⌃</span></div>
+          <div class="kpi-value" id="kpiPeak">—</div>
+          <div class="kpi-foot">Highest count in this video</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head"><span>Safety alerts</span><span class="kpi-icon amber">!</span></div>
+          <div class="kpi-value" id="kpiAlerts">—</div>
+          <div class="kpi-foot"><span id="kpiHighAlerts">—</span> high-severity alerts</div>
+        </article>
+      </div>
+
+      <div class="content-grid overview-grid">
+        <article class="panel crowd-panel">
+          <div class="panel-heading">
+            <div><h3>Crowd activity</h3><p>People counted in each sampled frame</p></div>
+            <span class="tag tag-neutral">VIDEO ANALYSIS</span>
+          </div>
+          <div class="chart-wrap"><canvas id="crowdChart" aria-label="Crowd activity chart"></canvas></div>
+          <div class="chart-summary">
+            <div><small>Average count</small><strong id="averageCount">—</strong></div>
+            <div><small>Trend</small><strong id="crowdTrend">—</strong></div>
+            <div><small>Tracked IDs</small><strong id="trackedIds">—</strong></div>
+          </div>
+        </article>
+
+        <article class="panel zone-summary-panel">
+          <div class="panel-heading">
+            <div><h3>Zone overview</h3><p>Occupancy at a glance</p></div>
+            <button class="text-button" data-go="zones">View zones <span>→</span></button>
+          </div>
+          <div id="zoneMiniList" class="zone-mini-list"><div class="empty-state">Loading zone information…</div></div>
+        </article>
+      </div>
+
+      <article class="panel recent-panel">
+        <div class="panel-heading">
+          <div><h3>Recent alerts</h3><p>Latest safety events from the analysis</p></div>
+          <button class="text-button" data-go="alerts">All alerts <span>→</span></button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>EVENT</th><th>SEVERITY</th><th>TIME</th><th>PEOPLE</th><th>STATUS</th></tr></thead>
+            <tbody id="recentAlerts"><tr><td colspan="5" class="empty-cell">Loading alerts…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="footnote"><span class="info-mark">i</span> Metrics are based on the latest completed video analysis. They are not a live camera feed.</div>
+    </section>
+
+    <!-- MONITORING -->
+    <section class="page" id="page-monitoring">
+
+      <div class="page-intro">
+        <div>
+          <h2>Monitoring workspace</h2>
+          <p>Upload video footage, run AI detection, and review processed output.</p>
+        </div>
+        <span class="tag tag-amber">RECORDED ANALYSIS</span>
+      </div>
+
+      <div class="content-grid monitoring-grid">
+
+        <article class="panel video-panel monitoring-video-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>Video processing workspace</h3>
+              <p id="monitorVideoName">No new video selected</p>
+            </div>
+            <span class="recorded-pill"><span></span> AI PROCESSING</span>
+          </div>
+
+          <div class="upload-workspace">
+
+            <!-- UPLOAD -->
+            <div class="upload-card">
+              <div class="upload-heading">
+                <div>
+                  <h3>Upload video</h3>
+                  <p>Select an MP4 video to start crowd detection and analytics.</p>
+                </div>
+              </div>
+
+              <label class="upload-dropzone" for="videoFileInput">
+                <span class="upload-icon">↑</span>
+                <strong>Choose your video</strong>
+                <span>Click here to browse files on your computer</span>
+                <span class="upload-format">MP4 format · Maximum file size 500 MB</span>
+                <input type="file" id="videoFileInput" accept=".mp4,video/mp4">
+              </label>
+
+              <div class="selected-file" id="selectedFileName" hidden>
+                Selected video
+              </div>
+
+              <div class="upload-actions">
+                <span class="upload-hint">YOLO11n detection + ByteTrack tracking · CPU processing</span>
+
+                <button
+                  class="primary-button upload-submit-btn"
+                  id="uploadVideoBtn"
+                  type="button"
+                  disabled
+                >
+                  <span class="upload-btn-icon">↑</span>
+                  <span>Upload &amp; Process Video</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- PROGRESS -->
+            <div class="processing-card" id="processingCard">
+
+              <div class="processing-header">
+                <div class="processing-title">
+                  <span class="processing-indicator" id="processingIndicator"></span>
+                  <h3 id="processingStatusText">Ready to process</h3>
+                </div>
+                <span class="processing-percent" id="processingPercent">0%</span>
+              </div>
+
+              <div
+                class="processing-track"
+                id="processingProgressTrack"
+                role="progressbar"
+                aria-label="Video processing progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="processing-progress" id="processingProgressBar"></div>
+              </div>
+
+              <p class="processing-detail" id="processingDetail">
+                <span>Select an MP4 video to begin.</span>
+                <span>Waiting for upload</span>
+              </p>
+
+            </div>
+
+            <!-- VIDEO OUTPUT -->
+            <div class="upload-card">
+              <div class="upload-heading">
+                <div>
+                  <h3>Processed video output</h3>
+                  <p>Watch the video with AI detection annotations.</p>
+                </div>
+                <span class="tag tag-neutral" id="videoOutputStatus">WAITING</span>
+              </div>
+
+              <div class="video-player-wrap">
+
+                <video
+                  id="processedVideoPlayer"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  hidden
+                >
+                  Your browser does not support HTML5 video.
+                </video>
+
+                <div class="video-empty-state" id="videoEmptyState">
+                  <div class="video-symbol">▶</div>
+                  <strong>Your processed video will appear here</strong>
+                  <p>Upload an MP4 file and start AI processing to see the annotated video.</p>
+                </div>
+
+              </div>
+
+              <div class="video-output-status" id="videoOutputMessage">
+                No processed video available in this session.
+              </div>
+            </div>
+
+          </div>
+
+          <div class="video-meta">
+            <span>Detection engine <b>YOLO11n + ByteTrack</b></span>
+            <span>Compute <b>CPU</b></span>
+          </div>
+
+        </article>
+
+        <!-- ANALYSIS SNAPSHOT -->
+        <article class="panel monitoring-stats">
+          <div class="panel-heading">
+            <div><h3>Analysis snapshot</h3><p>Latest completed report values</p></div>
+          </div>
+
+          <div class="stat-line"><span>Current people count</span><strong id="monitorCurrent">—</strong></div>
+          <div class="stat-line"><span>Maximum people count</span><strong id="monitorPeak">—</strong></div>
+          <div class="stat-line"><span>Unique tracker IDs</span><strong id="monitorTracks">—</strong></div>
+          <div class="stat-line"><span>Processed detections</span><strong id="monitorDetections">—</strong></div>
+
+          <div class="callout">
+            <b>About this view</b>
+            <p>This workspace processes uploaded recorded footage. It does not currently provide real-time CCTV streaming.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="page" id="page-analytics">
+      <div class="page-intro">
+        <div><h2>Analytics</h2><p>Understand how crowd levels changed during the analyzed video.</p></div>
+        <span class="tag tag-neutral">SAMPLED FRAMES</span>
+      </div>
+
+      <div class="kpi-grid analytics-kpis">
+        <article class="kpi-card">
+          <div class="kpi-head"><span>Average crowd</span><span class="kpi-icon blue">∿</span></div>
+          <div class="kpi-value" id="analyticsAverage">—</div>
+          <div class="kpi-foot">People per sampled frame</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head"><span>Peak crowd</span><span class="kpi-icon violet">⌃</span></div>
+          <div class="kpi-value" id="analyticsPeak">—</div>
+          <div class="kpi-foot">Maximum observed in this video</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head"><span>Tracked IDs</span><span class="kpi-icon teal">◎</span></div>
+          <div class="kpi-value" id="analyticsTracks">—</div>
+          <div class="kpi-foot">Unique tracker identifiers</div>
+        </article>
+      </div>
+
+      <article class="panel analytics-chart-panel">
+        <div class="panel-heading">
+          <div><h3>People count over time</h3><p>Each point represents a processed frame sample.</p></div>
+        </div>
+        <div class="large-chart-wrap"><canvas id="analyticsChart"></canvas></div>
+      </article>
+    </section>
+
+    <!-- ZONES -->
+    <section class="page" id="page-zones">
+      <div class="page-intro">
+        <div><h2>Zone monitoring</h2><p>Occupancy and threshold status across monitored areas.</p></div>
+        <span class="tag tag-neutral" id="zoneCountTag">4 AREAS</span>
+      </div>
+
+      <div class="zone-grid" id="zoneGrid"><div class="panel empty-state">Loading zone information…</div></div>
+
+      <div class="footnote"><span class="info-mark">i</span> Zone capacities and thresholds are configurable demonstration settings, not certified venue safety limits.</div>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="page" id="page-alerts">
+      <div class="page-intro">
+        <div><h2>Safety alerts</h2><p>Events raised by the current rule-based monitoring configuration.</p></div>
+        <span class="tag tag-neutral" id="alertCountTag">0 EVENTS</span>
+      </div>
+
+      <article class="panel">
+        <div class="filter-row">
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All alerts</button>
+            <button class="filter-btn" data-filter="high">High</button>
+            <button class="filter-btn" data-filter="warning">Warning</button>
+          </div>
+          <span class="muted small" id="alertFilterCount"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>EVENT</th><th>SEVERITY</th><th>TIME</th><th>PEOPLE</th><th>STATUS</th></tr></thead>
+            <tbody id="allAlerts"><tr><td colspan="5" class="empty-cell">Loading alerts…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="footnote"><span class="info-mark">i</span> Alerts are automated indicators based on configured rules. They do not independently confirm an emergency.</div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="page" id="page-reports">
+      <div class="page-intro">
+        <div><h2>Reports</h2><p>Explore the latest completed analysis report.</p></div>
+        <button class="primary-button" id="downloadReport">↓ Download JSON</button>
+      </div>
+
+      <article class="panel report-card">
+        <div class="report-file-icon">▤</div>
+        <div class="report-details">
+          <strong id="reportVideo">sample.mp4</strong>
+          <span>Latest analytics report · JSON format</span>
+          <small>Generated report available through the SAFEFLOW API.</small>
+        </div>
+        <span class="tag tag-success">AVAILABLE</span>
+      </article>
+
+      <article class="panel raw-report">
+        <div class="panel-heading">
+          <div><h3>Report preview</h3><p>Raw response from the report endpoint</p></div>
+        </div>
+        <pre id="reportPreview">Loading report…</pre>
+      </article>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="page-settings">
+      <div class="page-intro">
+        <div><h2>Settings</h2><p>Connection details and current monitoring configuration.</p></div>
+      </div>
+
+      <article class="panel settings-panel">
+        <div class="settings-row">
+          <div><strong>API base URL</strong><p>Dashboard data source</p></div>
+          <code id="apiUrlLabel">Same origin · /api/v1/dashboard</code>
+        </div>
+        <div class="settings-row">
+          <div><strong>Detection model</strong><p>Person detection and tracking</p></div>
+          <span>YOLO11n + ByteTrack</span>
+        </div>
+        <div class="settings-row">
+          <div><strong>Inference device</strong><p>Current processing device</p></div>
+          <span>CPU</span>
+        </div>
+        <div class="settings-row">
+          <div><strong>Data mode</strong><p>Current dashboard data source</p></div>
+          <span class="tag tag-amber">Completed video report</span>
+        </div>
+      </article>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="app-footer">
+      <span>SAFEFLOW.AI <span class="footer-sep">·</span> Crowd intelligence for safer spaces</span>
+      <span id="lastUpdated">Waiting for API data</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

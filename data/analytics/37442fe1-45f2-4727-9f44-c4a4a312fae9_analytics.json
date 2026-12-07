@@ -1,0 +1,1006 @@
+{
+    "project": "SAFEFLOW.AI",
+    "video": "37442fe1-45f2-4727-9f44-c4a4a312fae9.mp4",
+    "analytics": {
+        "generated_at": "2026-12-07T04:14:47.035984+00:00",
+        "summary": {
+            "processed_frames": 171,
+            "total_frame_detections": 2397,
+            "unique_tracked_ids": 53,
+            "maximum_people_in_frame": 20,
+            "average_people_per_frame": 14.02,
+            "first_frame_people": 10,
+            "latest_frame_people": 12,
+            "crowd_count_trend": "increasing",
+            "peak_crowd_timestamp_seconds": 4.64
+        },
+        "timeline": [
+            {
+                "frame_number": 1,
+                "timestamp_seconds": 0.0,
+                "people_count": 10
+            },
+            {
+                "frame_number": 3,
+                "timestamp_seconds": 0.08,
+                "people_count": 9
+            },
+            {
+                "frame_number": 5,
+                "timestamp_seconds": 0.16,
+                "people_count": 11
+            },
+            {
+                "frame_number": 7,
+                "timestamp_seconds": 0.24,
+                "people_count": 12
+            },
+            {
+                "frame_number": 9,
+                "timestamp_seconds": 0.32,
+                "people_count": 13
+            },
+            {
+                "frame_number": 11,
+                "timestamp_seconds": 0.4,
+                "people_count": 13
+            },
+            {
+                "frame_number": 13,
+                "timestamp_seconds": 0.48,
+                "people_count": 13
+            },
+            {
+                "frame_number": 15,
+                "timestamp_seconds": 0.56,
+                "people_count": 12
+            },
+            {
+                "frame_number": 17,
+                "timestamp_seconds": 0.64,
+                "people_count": 13
+            },
+            {
+                "frame_number": 19,
+                "timestamp_seconds": 0.72,
+                "people_count": 12
+            },
+            {
+                "frame_number": 21,
+                "timestamp_seconds": 0.8,
+                "people_count": 12
+            },
+            {
+                "frame_number": 23,
+                "timestamp_seconds": 0.88,
+                "people_count": 12
+            },
+            {
+                "frame_number": 25,
+                "timestamp_seconds": 0.96,
+                "people_count": 12
+            },
+            {
+                "frame_number": 27,
+                "timestamp_seconds": 1.04,
+                "people_count": 12
+            },
+            {
+                "frame_number": 29,
+                "timestamp_seconds": 1.12,
+                "people_count": 12
+            },
+            {
+                "frame_number": 31,
+                "timestamp_seconds": 1.2,
+                "people_count": 13
+            },
+            {
+                "frame_number": 33,
+                "timestamp_seconds": 1.28,
+                "people_count": 11
+            },
+            {
+                "frame_number": 35,
+                "timestamp_seconds": 1.36,
+                "people_count": 12
+            },
+            {
+                "frame_number": 37,
+                "timestamp_seconds": 1.44,
+                "people_count": 11
+            },
+            {
+                "frame_number": 39,
+                "timestamp_seconds": 1.52,
+                "people_count": 12
+            },
+            {
+                "frame_number": 41,
+                "timestamp_seconds": 1.6,
+                "people_count": 11
+            },
+            {
+                "frame_number": 43,
+                "timestamp_seconds": 1.68,
+                "people_count": 13
+            },
+            {
+                "frame_number": 45,
+                "timestamp_seconds": 1.76,
+                "people_count": 14
+            },
+            {
+                "frame_number": 47,
+                "timestamp_seconds": 1.84,
+                "people_count": 14
+            },
+            {
+                "frame_number": 49,
+                "timestamp_seconds": 1.92,
+                "people_count": 14
+            },
+            {
+                "frame_number": 51,
+                "timestamp_seconds": 2.0,
+                "people_count": 16
+            },
+            {
+                "frame_number": 53,
+                "timestamp_seconds": 2.08,
+                "people_count": 16
+            },
+            {
+                "frame_number": 55,
+                "timestamp_seconds": 2.16,
+                "people_count": 15
+            },
+            {
+                "frame_number": 57,
+                "timestamp_seconds": 2.24,
+                "people_count": 11
+            },
+            {
+                "frame_number": 59,
+                "timestamp_seconds": 2.32,
+                "people_count": 11
+            },
+            {
+                "frame_number": 61,
+                "timestamp_seconds": 2.4,
+                "people_count": 12
+            },
+            {
+                "frame_number": 63,
+                "timestamp_seconds": 2.48,
+                "people_count": 11
+            },
+            {
+                "frame_number": 65,
+                "timestamp_seconds": 2.56,
+                "people_count": 11
+            },
+            {
+                "frame_number": 67,
+                "timestamp_seconds": 2.64,
+                "people_count": 10
+            },
+            {
+                "frame_number": 69,
+                "timestamp_seconds": 2.72,
+                "people_count": 13
+            },
+            {
+                "frame_number": 71,
+                "timestamp_seconds": 2.8,
+                "people_count": 12
+            },
+            {
+                "frame_number": 73,
+                "timestamp_seconds": 2.88,
+                "people_count": 14
+            },
+            {
+                "frame_number": 75,
+                "timestamp_seconds": 2.96,
+                "people_count": 13
+            },
+            {
+                "frame_number": 77,
+                "timestamp_seconds": 3.04,
+                "people_count": 15
+            },
+            {
+                "frame_number": 79,
+                "timestamp_seconds": 3.12,
+                "people_count": 14
+            },
+            {
+                "frame_number": 81,
+                "timestamp_seconds": 3.2,
+                "people_count": 14
+            },
+            {
+                "frame_number": 83,
+                "timestamp_seconds": 3.28,
+                "people_count": 14
+            },
+            {
+                "frame_number": 85,
+                "timestamp_seconds": 3.36,
+                "people_count": 14
+            },
+            {
+                "frame_number": 87,
+                "timestamp_seconds": 3.44,
+                "people_count": 15
+            },
+            {
+                "frame_number": 89,
+                "timestamp_seconds": 3.52,
+                "people_count": 16
+            },
+            {
+                "frame_number": 91,
+                "timestamp_seconds": 3.6,
+                "people_count": 15
+            },
+            {
+                "frame_number": 93,
+                "timestamp_seconds": 3.68,
+                "people_count": 16
+            },
+            {
+                "frame_number": 95,
+                "timestamp_seconds": 3.76,
+                "people_count": 16
+            },
+            {
+                "frame_number": 97,
+                "timestamp_seconds": 3.84,
+                "people_count": 14
+            },
+            {
+                "frame_number": 99,
+                "timestamp_seconds": 3.92,
+                "people_count": 15
+            },
+            {
+                "frame_number": 101,
+                "timestamp_seconds": 4.0,
+                "people_count": 16
+            },
+            {
+                "frame_number": 103,
+                "timestamp_seconds": 4.08,
+                "people_count": 17
+            },
+            {
+                "frame_number": 105,
+                "timestamp_seconds": 4.16,
+                "people_count": 19
+            },
+            {
+                "frame_number": 107,
+                "timestamp_seconds": 4.24,
+                "people_count": 17
+            },
+            {
+                "frame_number": 109,
+                "timestamp_seconds": 4.32,
+                "people_count": 17
+            },
+            {
+                "frame_number": 111,
+                "timestamp_seconds": 4.4,
+                "people_count": 16
+            },
+            {
+                "frame_number": 113,
+                "timestamp_seconds": 4.48,
+                "people_count": 18
+            },
+            {
+                "frame_number": 115,
+                "timestamp_seconds": 4.56,
+                "people_count": 17
+            },
+            {
+                "frame_number": 117,
+                "timestamp_seconds": 4.64,
+                "people_count": 20
+            },
+            {
+                "frame_number": 119,
+                "timestamp_seconds": 4.72,
+                "people_count": 18
+            },
+            {
+                "frame_number": 121,
+                "timestamp_seconds": 4.8,
+                "people_count": 19
+            },
+            {
+                "frame_number": 123,
+                "timestamp_seconds": 4.88,
+                "people_count": 18
+            },
+            {
+                "frame_number": 125,
+                "timestamp_seconds": 4.96,
+                "people_count": 17
+            },
+            {
+                "frame_number": 127,
+                "timestamp_seconds": 5.04,
+                "people_count": 16
+            },
+            {
+                "frame_number": 129,
+                "timestamp_seconds": 5.12,
+                "people_count": 16
+            },
+            {
+                "frame_number": 131,
+                "timestamp_seconds": 5.2,
+                "people_count": 15
+            },
+            {
+                "frame_number": 133,
+                "timestamp_seconds": 5.28,
+                "people_count": 14
+            },
+            {
+                "frame_number": 135,
+                "timestamp_seconds": 5.36,
+                "people_count": 16
+            },
+            {
+                "frame_number": 137,
+                "timestamp_seconds": 5.44,
+                "people_count": 15
+            },
+            {
+                "frame_number": 139,
+                "timestamp_seconds": 5.52,
+                "people_count": 14
+            },
+            {
+                "frame_number": 141,
+                "timestamp_seconds": 5.6,
+                "people_count": 16
+            },
+            {
+                "frame_number": 143,
+                "timestamp_seconds": 5.68,
+                "people_count": 16
+            },
+            {
+                "frame_number": 145,
+                "timestamp_seconds": 5.76,
+                "people_count": 17
+            },
+            {
+                "frame_number": 147,
+                "timestamp_seconds": 5.84,
+                "people_count": 14
+            },
+            {
+                "frame_number": 149,
+                "timestamp_seconds": 5.92,
+                "people_count": 16
+            },
+            {
+                "frame_number": 151,
+                "timestamp_seconds": 6.0,
+                "people_count": 15
+            },
+            {
+                "frame_number": 153,
+                "timestamp_seconds": 6.08,
+                "people_count": 13
+            },
+            {
+                "frame_number": 155,
+                "timestamp_seconds": 6.16,
+                "people_count": 13
+            },
+            {
+                "frame_number": 157,
+                "timestamp_seconds": 6.24,
+                "people_count": 13
+            },
+            {
+                "frame_number": 159,
+                "timestamp_seconds": 6.32,
+                "people_count": 14
+            },
+            {
+                "frame_number": 161,
+                "timestamp_seconds": 6.4,
+                "people_count": 15
+            },
+            {
+                "frame_number": 163,
+                "timestamp_seconds": 6.48,
+                "people_count": 14
+            },
+            {
+                "frame_number": 165,
+                "timestamp_seconds": 6.56,
+                "people_count": 13
+            },
+            {
+                "frame_number": 167,
+                "timestamp_seconds": 6.64,
+                "people_count": 14
+            },
+            {
+                "frame_number": 169,
+                "timestamp_seconds": 6.72,
+                "people_count": 13
+            },
+            {
+                "frame_number": 171,
+                "timestamp_seconds": 6.8,
+                "people_count": 13
+            },
+            {
+                "frame_number": 173,
+                "timestamp_seconds": 6.88,
+                "people_count": 15
+            },
+            {
+                "frame_number": 175,
+                "timestamp_seconds": 6.96,
+                "people_count": 16
+            },
+            {
+                "frame_number": 177,
+                "timestamp_seconds": 7.04,
+                "people_count": 18
+            },
+            {
+                "frame_number": 179,
+                "timestamp_seconds": 7.12,
+                "people_count": 18
+            },
+            {
+                "frame_number": 181,
+                "timestamp_seconds": 7.2,
+                "people_count": 18
+            },
+            {
+                "frame_number": 183,
+                "timestamp_seconds": 7.28,
+                "people_count": 18
+            },
+            {
+                "frame_number": 185,
+                "timestamp_seconds": 7.36,
+                "people_count": 18
+            },
+            {
+                "frame_number": 187,
+                "timestamp_seconds": 7.44,
+                "people_count": 18
+            },
+            {
+                "frame_number": 189,
+                "timestamp_seconds": 7.52,
+                "people_count": 15
+            },
+            {
+                "frame_number": 191,
+                "timestamp_seconds": 7.6,
+                "people_count": 14
+            },
+            {
+                "frame_number": 193,
+                "timestamp_seconds": 7.68,
+                "people_count": 14
+            },
+            {
+                "frame_number": 195,
+                "timestamp_seconds": 7.76,
+                "people_count": 14
+            },
+            {
+                "frame_number": 197,
+                "timestamp_seconds": 7.84,
+                "people_count": 16
+            },
+            {
+                "frame_number": 199,
+                "timestamp_seconds": 7.92,
+                "people_count": 16
+            },
+            {
+                "frame_number": 201,
+                "timestamp_seconds": 8.0,
+                "people_count": 16
+            },
+            {
+                "frame_number": 203,
+                "timestamp_seconds": 8.08,
+                "people_count": 16
+            },
+            {
+                "frame_number": 205,
+                "timestamp_seconds": 8.16,
+                "people_count": 14
+            },
+            {
+                "frame_number": 207,
+                "timestamp_seconds": 8.24,
+                "people_count": 14
+            },
+            {
+                "frame_number": 209,
+                "timestamp_seconds": 8.32,
+                "people_count": 15
+            },
+            {
+                "frame_number": 211,
+                "timestamp_seconds": 8.4,
+                "people_count": 13
+            },
+            {
+                "frame_number": 213,
+                "timestamp_seconds": 8.48,
+                "people_count": 15
+            },
+            {
+                "frame_number": 215,
+                "timestamp_seconds": 8.56,
+                "people_count": 14
+            },
+            {
+                "frame_number": 217,
+                "timestamp_seconds": 8.64,
+                "people_count": 12
+            },
+            {
+                "frame_number": 219,
+                "timestamp_seconds": 8.72,
+                "people_count": 14
+            },
+            {
+                "frame_number": 221,
+                "timestamp_seconds": 8.8,
+                "people_count": 13
+            },
+            {
+                "frame_number": 223,
+                "timestamp_seconds": 8.88,
+                "people_count": 16
+            },
+            {
+                "frame_number": 225,
+                "timestamp_seconds": 8.96,
+                "people_count": 16
+            },
+            {
+                "frame_number": 227,
+                "timestamp_seconds": 9.04,
+                "people_count": 15
+            },
+            {
+                "frame_number": 229,
+                "timestamp_seconds": 9.12,
+                "people_count": 14
+            },
+            {
+                "frame_number": 231,
+                "timestamp_seconds": 9.2,
+                "people_count": 16
+            },
+            {
+                "frame_number": 233,
+                "timestamp_seconds": 9.28,
+                "people_count": 18
+            },
+            {
+                "frame_number": 235,
+                "timestamp_seconds": 9.36,
+                "people_count": 18
+            },
+            {
+                "frame_number": 237,
+                "timestamp_seconds": 9.44,
+                "people_count": 17
+            },
+            {
+                "frame_number": 239,
+                "timestamp_seconds": 9.52,
+                "people_count": 16
+            },
+            {
+                "frame_number": 241,
+                "timestamp_seconds": 9.6,
+                "people_count": 16
+            },
+            {
+                "frame_number": 243,
+                "timestamp_seconds": 9.68,
+                "people_count": 16
+            },
+            {
+                "frame_number": 245,
+                "timestamp_seconds": 9.76,
+                "people_count": 12
+            },
+            {
+                "frame_number": 247,
+                "timestamp_seconds": 9.84,
+                "people_count": 13
+            },
+            {
+                "frame_number": 249,
+                "timestamp_seconds": 9.92,
+                "people_count": 17
+            },
+            {
+                "frame_number": 251,
+                "timestamp_seconds": 10.0,
+                "people_count": 16
+            },
+            {
+                "frame_number": 253,
+                "timestamp_seconds": 10.08,
+                "people_count": 15
+            },
+            {
+                "frame_number": 255,
+                "timestamp_seconds": 10.16,
+                "people_count": 14
+            },
+            {
+                "frame_number": 257,
+                "timestamp_seconds": 10.24,
+                "people_count": 11
+            },
+            {
+                "frame_number": 259,
+                "timestamp_seconds": 10.32,
+                "people_count": 14
+            },
+            {
+                "frame_number": 261,
+                "timestamp_seconds": 10.4,
+                "people_count": 15
+            },
+            {
+                "frame_number": 263,
+                "timestamp_seconds": 10.48,
+                "people_count": 15
+            },
+            {
+                "frame_number": 265,
+                "timestamp_seconds": 10.56,
+                "people_count": 15
+            },
+            {
+                "frame_number": 267,
+                "timestamp_seconds": 10.64,
+                "people_count": 15
+            },
+            {
+                "frame_number": 269,
+                "timestamp_seconds": 10.72,
+                "people_count": 14
+            },
+            {
+                "frame_number": 271,
+                "timestamp_seconds": 10.8,
+                "people_count": 14
+            },
+            {
+                "frame_number": 273,
+                "timestamp_seconds": 10.88,
+                "people_count": 15
+            },
+            {
+                "frame_number": 275,
+                "timestamp_seconds": 10.96,
+                "people_count": 13
+            },
+            {
+                "frame_number": 277,
+                "timestamp_seconds": 11.04,
+                "people_count": 15
+            },
+            {
+                "frame_number": 279,
+                "timestamp_seconds": 11.12,
+                "people_count": 13
+            },
+            {
+                "frame_number": 281,
+                "timestamp_seconds": 11.2,
+                "people_count": 10
+            },
+            {
+                "frame_number": 283,
+                "timestamp_seconds": 11.28,
+                "people_count": 13
+            },
+            {
+                "frame_number": 285,
+                "timestamp_seconds": 11.36,
+                "people_count": 12
+            },
+            {
+                "frame_number": 287,
+                "timestamp_seconds": 11.44,
+                "people_count": 11
+            },
+            {
+                "frame_number": 289,
+                "timestamp_seconds": 11.52,
+                "people_count": 10
+            },
+            {
+                "frame_number": 291,
+                "timestamp_seconds": 11.6,
+                "people_count": 12
+            },
+            {
+                "frame_number": 293,
+                "timestamp_seconds": 11.68,
+                "people_count": 11
+            },
+            {
+                "frame_number": 295,
+                "timestamp_seconds": 11.76,
+                "people_count": 12
+            },
+            {
+                "frame_number": 297,
+                "timestamp_seconds": 11.84,
+                "people_count": 11
+            },
+            {
+                "frame_number": 299,
+                "timestamp_seconds": 11.92,
+                "people_count": 12
+            },
+            {
+                "frame_number": 301,
+                "timestamp_seconds": 12.0,
+                "people_count": 12
+            },
+            {
+                "frame_number": 303,
+                "timestamp_seconds": 12.08,
+                "people_count": 11
+            },
+            {
+                "frame_number": 305,
+                "timestamp_seconds": 12.16,
+                "people_count": 10
+            },
+            {
+                "frame_number": 307,
+                "timestamp_seconds": 12.24,
+                "people_count": 13
+            },
+            {
+                "frame_number": 309,
+                "timestamp_seconds": 12.32,
+                "people_count": 13
+            },
+            {
+                "frame_number": 311,
+                "timestamp_seconds": 12.4,
+                "people_count": 10
+            },
+            {
+                "frame_number": 313,
+                "timestamp_seconds": 12.48,
+                "people_count": 10
+            },
+            {
+                "frame_number": 315,
+                "timestamp_seconds": 12.56,
+                "people_count": 11
+            },
+            {
+                "frame_number": 317,
+                "timestamp_seconds": 12.64,
+                "people_count": 12
+            },
+            {
+                "frame_number": 319,
+                "timestamp_seconds": 12.72,
+                "people_count": 12
+            },
+            {
+                "frame_number": 321,
+                "timestamp_seconds": 12.8,
+                "people_count": 12
+            },
+            {
+                "frame_number": 323,
+                "timestamp_seconds": 12.88,
+                "people_count": 12
+            },
+            {
+                "frame_number": 325,
+                "timestamp_seconds": 12.96,
+                "people_count": 12
+            },
+            {
+                "frame_number": 327,
+                "timestamp_seconds": 13.04,
+                "people_count": 12
+            },
+            {
+                "frame_number": 329,
+                "timestamp_seconds": 13.12,
+                "people_count": 13
+            },
+            {
+                "frame_number": 331,
+                "timestamp_seconds": 13.2,
+                "people_count": 13
+            },
+            {
+                "frame_number": 333,
+                "timestamp_seconds": 13.28,
+                "people_count": 14
+            },
+            {
+                "frame_number": 335,
+                "timestamp_seconds": 13.36,
+                "people_count": 15
+            },
+            {
+                "frame_number": 337,
+                "timestamp_seconds": 13.44,
+                "people_count": 14
+            },
+            {
+                "frame_number": 339,
+                "timestamp_seconds": 13.52,
+                "people_count": 12
+            },
+            {
+                "frame_number": 341,
+                "timestamp_seconds": 13.6,
+                "people_count": 12
+            }
+        ]
+    },
+    "safety_monitoring": {
+        "total_alerts": 4,
+        "high_severity_alerts": 3,
+        "warning_alerts": 1,
+        "alerts": [
+            {
+                "alert_id": "SAFE-0001",
+                "type": "overcrowding",
+                "severity": "high",
+                "message": "Crowd count has reached or exceeded the configured overcrowding limit.",
+                "timestamp_seconds": 0.0,
+                "frame_number": 1,
+                "people_count": 10,
+                "status": "active"
+            },
+            {
+                "alert_id": "SAFE-0002",
+                "type": "rapid_crowd_increase",
+                "severity": "warning",
+                "message": "Crowd count increased rapidly within the configured monitoring window.",
+                "timestamp_seconds": 2.0,
+                "frame_number": 51,
+                "people_count": 16,
+                "status": "active"
+            },
+            {
+                "alert_id": "SAFE-0003",
+                "type": "overcrowding",
+                "severity": "high",
+                "message": "Crowd count has reached or exceeded the configured overcrowding limit.",
+                "timestamp_seconds": 10.0,
+                "frame_number": 251,
+                "people_count": 16,
+                "status": "active"
+            },
+            {
+                "alert_id": "SAFE-0004",
+                "type": "persistent_high_crowd",
+                "severity": "high",
+                "message": "High crowd count has persisted for the configured duration.",
+                "timestamp_seconds": 10.16,
+                "frame_number": 255,
+                "people_count": 14,
+                "status": "active"
+            }
+        ]
+    },
+    "zone_monitoring": {
+        "total_zone_alerts": 3,
+        "high_severity_alerts": 0,
+        "warning_alerts": 3,
+        "zones": {
+            "Zone A": {
+                "capacity": 8,
+                "latest_count": 3,
+                "peak_count": 5,
+                "frames_monitored": 171,
+                "frames_over_capacity": 0,
+                "latest_occupancy_percentage": 37.5,
+                "peak_occupancy_percentage": 62.5
+            },
+            "Zone B": {
+                "capacity": 8,
+                "latest_count": 3,
+                "peak_count": 7,
+                "frames_monitored": 171,
+                "frames_over_capacity": 0,
+                "latest_occupancy_percentage": 37.5,
+                "peak_occupancy_percentage": 87.5
+            },
+            "Zone C": {
+                "capacity": 8,
+                "latest_count": 1,
+                "peak_count": 7,
+                "frames_monitored": 171,
+                "frames_over_capacity": 0,
+                "latest_occupancy_percentage": 12.5,
+                "peak_occupancy_percentage": 87.5
+            },
+            "Zone D": {
+                "capacity": 8,
+                "latest_count": 5,
+                "peak_count": 7,
+                "frames_monitored": 171,
+                "frames_over_capacity": 0,
+                "latest_occupancy_percentage": 62.5,
+                "peak_occupancy_percentage": 87.5
+            }
+        },
+        "alerts": [
+            {
+                "alert_id": "ZONE-0001",
+                "type": "zone_capacity",
+                "zone": "Zone D",
+                "severity": "warning",
+                "message": "Zone D occupancy is 87.5% (7/8 people).",
+                "timestamp_seconds": 3.04,
+                "frame_number": 77,
+                "people_count": 7,
+                "capacity": 8,
+                "occupancy_percentage": 87.5,
+                "status": "active"
+            },
+            {
+                "alert_id": "ZONE-0002",
+                "type": "zone_capacity",
+                "zone": "Zone C",
+                "severity": "warning",
+                "message": "Zone C occupancy is 87.5% (7/8 people).",
+                "timestamp_seconds": 4.64,
+                "frame_number": 117,
+                "people_count": 7,
+                "capacity": 8,
+                "occupancy_percentage": 87.5,
+                "status": "active"
+            },
+            {
+                "alert_id": "ZONE-0003",
+                "type": "zone_capacity",
+                "zone": "Zone B",
+                "severity": "warning",
+                "message": "Zone B occupancy is 87.5% (7/8 people).",
+                "timestamp_seconds": 9.36,
+                "frame_number": 235,
+                "people_count": 7,
+                "capacity": 8,
+                "occupancy_percentage": 87.5,
+                "status": "active"
+            }
+        ]
+    }
+}
